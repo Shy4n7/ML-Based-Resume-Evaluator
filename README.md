@@ -37,3 +37,39 @@ A premium, intelligent resume ranking system using Natural Language Processing (
 2. Upload one or more Resume files.
 3. Click **Evaluate Capabilities**.
 4. View the ranked list of candidates with their match scores.
+
+## System Architecture
+
+```mermaid
+graph LR
+    subgraph Input
+        A[Job Description File] -->|raw file| C[Text Extractor]
+        B[Resume Files] -->|raw files| C
+    end
+
+    subgraph Text Processing
+        C -->|plain text| D[Text Cleaner]
+        D -->|cleaned words| E[Word Scorer]
+    end
+
+    subgraph Matching and Ranking
+        E -->|word importance scores| F[Similarity Calculator]
+        F -->|match scores| G[Candidate Ranker]
+    end
+
+    subgraph Output
+        G -->|ranked results| H[Results Saved to Database]
+        G -->|ranked results| I[Ranked List Shown to User]
+    end
+```
+
+### How It Works
+
+| Step | What Happens |
+|------|--------------|
+| 1 | You upload a job description and one or more resumes — these can be PDF, Word, or plain text files |
+| 2 | The app reads each file and pulls out all the text inside |
+| 3 | The text is cleaned up — common filler words like "the" and "a" are removed, and each word is reduced to its base form (e.g. "running" becomes "run") |
+| 4 | The app figures out which words matter most in the job description, then checks how often those same important words appear in each resume |
+| 5 | Each resume gets a match score from 0 to 100 based on how closely its language lines up with the job description |
+| 6 | All resumes are sorted from best match to worst, and the ranked list is saved so you can come back to it later |
