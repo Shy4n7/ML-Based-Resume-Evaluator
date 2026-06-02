@@ -21,7 +21,7 @@ A premium, intelligent resume ranking system using Natural Language Processing (
     ```
 
 4. **Access UI**:
-    Open [http://localhost:5000](http://localhost:5000)
+    Open [http://localhost:5000](http://localhost:5000) (For Local Usage if not Deployed)
 
 ## Features
 
