@@ -24,3 +24,4 @@ Skills:
 - Content Creation, Market Research, Customer Insights
 - Public Speaking, Team Leadership
 - Microsoft Office Suite (Word, Excel, PowerPoint)
+Experience with Relational Databases (PostgreSQL, MySQL, SQLite).
