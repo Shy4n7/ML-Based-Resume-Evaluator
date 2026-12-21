@@ -2,7 +2,6 @@ from flask import Flask, request, jsonify, render_template
 import os
 import uuid
 from werkzeug.utils import secure_filename
-import sqlite3
 import datetime
 
 import database
@@ -11,6 +10,10 @@ import utils
 app = Flask(__name__)
 app.config['UPLOAD_FOLDER'] = 'uploads'
 app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 16MB max limit
+
+# Runs on import too, so the app also works under gunicorn
+os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
+database.init_db()
 
 ALLOWED_EXTENSIONS = {'txt', 'pdf', 'docx'}
 
@@ -112,7 +115,6 @@ def evaluate():
         # Normalize BERT score (typically 0.2 to 1.0)
         # We scale it so that >0.2 starts counting, and >0.8 is high
         raw_score = float(score)
-        print(f"DEBUG: {resume_info['filename']} Raw BERT Score: {raw_score}")
         
         # Formula: (score - 0.25) / 0.75 * 100
         # 0.25 or lower -> 0%
@@ -152,5 +154,4 @@ def evaluate():
     return jsonify(results), 200
 
 if __name__ == '__main__':
-    database.init_db()
-    app.run(debug=True, port=5000)
+    app.run(debug=os.environ.get('FLASK_DEBUG') == '1', port=5000)

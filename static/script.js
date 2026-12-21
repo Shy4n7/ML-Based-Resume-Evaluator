@@ -1,3 +1,10 @@
+// Resume text is untrusted, so escape it before adding it to the page
+function escapeHtml(value) {
+    const div = document.createElement('div');
+    div.textContent = value;
+    return div.innerHTML;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     const uploadForm = document.getElementById('uploadForm');
     const evaluateBtn = document.getElementById('evaluateBtn');
@@ -90,7 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             row.innerHTML = `
                 <td class="px-6 py-4 whitespace-nowrap text-gray-400">#${result.rank}</td>
-                <td class="px-6 py-4 font-medium text-white">${result.filename}</td>
+                <td class="px-6 py-4 font-medium text-white">${escapeHtml(result.filename)}</td>
                 <td class="px-6 py-4">
                     <div class="flex items-center">
                         <span class="mr-2 font-bold text-blue-400">${score}%</span>
@@ -111,14 +118,14 @@ document.addEventListener('DOMContentLoaded', () => {
             if (result.skills && result.skills.length > 0) {
                 skillsHtml = '<div class="mt-2 flex flex-wrap gap-2">';
                 result.skills.slice(0, 10).forEach(skill => {
-                    skillsHtml += `<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-900 text-blue-200">${skill}</span>`;
+                    skillsHtml += `<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-900 text-blue-200">${escapeHtml(skill)}</span>`;
                 });
                 skillsHtml += '</div>';
             }
 
             reasonRow.innerHTML = `
                 <td colspan="4" class="px-6 py-4 text-sm text-gray-300">
-                    <p class="mb-2"><strong class="text-blue-400">Analysis:</strong> ${result.reason}</p>
+                    <p class="mb-2"><strong class="text-blue-400">Analysis:</strong> ${escapeHtml(result.reason)}</p>
                     ${result.highlight ? `
                     <div class="mt-5 relative overflow-hidden rounded-xl border border-blue-500/30 bg-gradient-to-br from-gray-900 to-blue-900/10 p-5 shadow-lg">
                         <div class="absolute top-0 left-0 w-1 h-full bg-blue-500"></div>
@@ -132,7 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             </div>
                             <div>
                                 <h4 class="text-sm font-semibold text-blue-300 uppercase tracking-wide">AI Spotlight</h4>
-                                <p class="mt-2 text-gray-200 leading-relaxed italic">"${result.highlight}"</p>
+                                <p class="mt-2 text-gray-200 leading-relaxed italic">"${escapeHtml(result.highlight)}"</p>
                             </div>
                         </div>
                     </div>` : ''}
