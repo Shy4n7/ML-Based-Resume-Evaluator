@@ -1,5 +1,4 @@
 import sqlite3
-import datetime
 
 DB_NAME = "resume_evaluator.db"
 

@@ -2,8 +2,6 @@ import os
 import spacy
 import pdfplumber
 import docx
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
 import re
 from sentence_transformers import SentenceTransformer, util
 
@@ -128,28 +126,6 @@ def calculate_similarity(jd_text, resume_texts):
     # Flatten result
     return cosine_scores[0].tolist()
 
-def generate_reason(score, jd_text, resume_text):
-    # Simple logic to generate a reason based on score and keywords
-    
-    jd_words = set(preprocess_text(jd_text).split())
-    resume_words = set(preprocess_text(resume_text).split())
-    
-    common_words = list(jd_words.intersection(resume_words))
-    missing_words = list(jd_words - resume_words)
-    
-    # Filter out very common/short words (keep words > 2 chars to include SQL, AWS, AI)
-    significant_common = [w for w in common_words if len(w) > 2][:4]
-    significant_missing = [w for w in missing_words if len(w) > 2][:4]
-    
-    reason = ""
-    
-    resume_unique = list(resume_words - jd_words)
-    
-    # Filter for interesting words (len > 3)
-    significant_common = [w for w in common_words if len(w) > 2][:4]
-    significant_missing = [w for w in missing_words if len(w) > 2][:4]
-    other_skills = [w for w in resume_unique if len(w) > 3][:5]
-    
 def generate_reason(score, jd_text, resume_text):
     # Use NER-based skills for smarter comparison
     jd_skills = set([s.lower() for s in extract_skills(jd_text)])
